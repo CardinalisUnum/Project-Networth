@@ -1,0 +1,125 @@
+.page {
+  min-height: 100vh;
+  padding: 48px;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(36, 184, 165, 0.18), transparent 35%),
+    radial-gradient(circle at top right, rgba(220, 108, 74, 0.18), transparent 32%),
+    linear-gradient(180deg, var(--bg), var(--bg-muted));
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 0.7fr);
+  gap: 32px;
+  align-items: center;
+  max-width: 1180px;
+  margin: 0 auto 32px;
+}
+
+.heroCopy h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  max-width: 10ch;
+}
+
+.heroCopy p {
+  max-width: 60ch;
+  color: var(--text-sub);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.kicker {
+  display: inline-flex;
+  margin-bottom: 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-full);
+  background: var(--color-accent-bg);
+  color: var(--color-accent);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.primaryAction,
+.secondaryAction {
+  border-radius: var(--radius-full);
+  padding: 12px 18px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.primaryAction {
+  background: var(--color-accent);
+  color: white;
+}
+
+.secondaryAction {
+  border: 1px solid var(--line);
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg-card) 92%, transparent);
+}
+
+.card {
+  border: 1px solid color-mix(in srgb, var(--line) 90%, transparent);
+  border-radius: 28px;
+  padding: 28px;
+  background: color-mix(in srgb, var(--bg-card) 90%, transparent);
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(16px);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+.card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--text-sub);
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.pillar {
+  min-height: 180px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-sm);
+}
+
+.pillar h3 {
+  margin: 14px 0 8px;
+}
+
+.pillar p {
+  margin: 0;
+  color: var(--text-sub);
+  line-height: 1.55;
+}
+
+@media (max-width: 960px) {
+  .page { padding: 24px; }
+  .hero, .grid { grid-template-columns: 1fr; }
+}

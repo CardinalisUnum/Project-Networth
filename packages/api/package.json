@@ -1,0 +1,37 @@
+{
+  "name": "@networth/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "corepack pnpm exec tsx watch src/server.ts",
+    "build": "corepack pnpm exec tsc -p tsconfig.json",
+    "typecheck": "corepack pnpm exec tsc -p tsconfig.json --noEmit",
+    "lint": "echo 'api lint not configured yet'"
+  },
+  "dependencies": {
+    "@fastify/cookie": "^11.0.2",
+    "@fastify/cors": "^10.0.1",
+    "@fastify/helmet": "^13.0.1",
+    "@fastify/jwt": "^9.0.3",
+    "@fastify/multipart": "^9.0.3",
+    "@fastify/rate-limit": "^10.1.0",
+    "@networth/shared": "workspace:*",
+    "@prisma/client": "^5.19.1",
+    "bcrypt": "^5.1.1",
+    "bullmq": "^5.14.2",
+    "cloudinary": "^2.5.0",
+    "file-type": "^19.5.0",
+    "ioredis": "^5.4.1",
+    "fastify": "^4.28.1",
+    "openai": "^4.58.1",
+    "resend": "^4.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "prisma": "^5.19.1",
+    "tsx": "^4.19.1",
+    "typescript": "^5.5.4",
+    "@types/node": "^22.7.4"
+  }
+}

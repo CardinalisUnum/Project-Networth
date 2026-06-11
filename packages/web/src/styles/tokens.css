@@ -1,0 +1,74 @@
+:root {
+  --teal-50: oklch(96% 0.04 200);
+  --teal-500: oklch(58% 0.14 200);
+  --teal-600: oklch(50% 0.16 200);
+  --coral-50: oklch(96% 0.04 22);
+  --coral-500: oklch(63% 0.16 22);
+  --amber-500: oklch(74% 0.17 62);
+
+  --color-accent: var(--teal-500);
+  --color-accent-bg: var(--teal-50);
+  --color-warm: var(--coral-500);
+  --color-warm-bg: var(--coral-50);
+
+  --bg: oklch(98% 0.01 80);
+  --bg-card: oklch(100% 0 0);
+  --bg-muted: oklch(96% 0.01 80);
+  --line: oklch(90% 0.01 80);
+  --text: oklch(20% 0.02 80);
+  --text-sub: oklch(50% 0.02 80);
+  --text-muted: oklch(65% 0.01 80);
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-serif: "DM Serif Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  --shadow-sm: 0 1px 3px rgba(28, 22, 12, 0.08);
+  --shadow-md: 0 4px 16px rgba(28, 22, 12, 0.1);
+  --shadow-lg: 0 12px 40px rgba(28, 22, 12, 0.14);
+}
+
+[data-theme="dark"] {
+  --bg: oklch(14% 0.02 240);
+  --bg-card: oklch(18% 0.02 240);
+  --bg-muted: oklch(20% 0.02 240);
+  --line: oklch(28% 0.02 240);
+  --text: oklch(95% 0.01 80);
+  --text-sub: oklch(70% 0.01 80);
+  --text-muted: oklch(52% 0.01 80);
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  color: inherit;
+}
