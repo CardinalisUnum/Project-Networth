@@ -1,13 +1,5 @@
-import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
-
-// The design component (WebDashboard / Home) lives in the design prototype files
-// which register themselves on window.*. We bridge to them here without modifying
-// those files. Once the backend is live, replace the queryFn with real endpoints.
-const DesignDashboard = (window as unknown as Record<string, unknown>)['WebDashboard'] as
-  | React.ComponentType<{ go: (route: string) => void; openContact: (id: string) => void; openScan: () => void }>
-  | undefined;
 
 interface DashboardData {
   contacts: unknown[];
@@ -42,17 +34,10 @@ export function DashboardPage() {
     );
   }
 
-  if (!DesignDashboard) {
-    // Design scripts not yet loaded globally — show placeholder
-    return (
-      <div style={{ padding: 24 }}>
-        <h1>Dashboard</h1>
-        <p>Design component not loaded. Ensure the design scripts are included.</p>
-        <pre>{JSON.stringify(data, null, 2)}</pre>
-      </div>
-    );
-  }
-
-  const noop = () => undefined;
-  return <DesignDashboard go={noop} openContact={noop} openScan={noop} />;
+  return (
+    <div style={{ padding: 24 }}>
+      <h1>Dashboard</h1>
+      <p>{data.contacts.length} contacts · {data.events.length} events</p>
+    </div>
+  );
 }

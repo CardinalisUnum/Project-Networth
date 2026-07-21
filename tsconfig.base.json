@@ -15,11 +15,6 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "incremental": true,
-    "baseUrl": ".",
-    "paths": {
-      "@networth/shared": ["packages/shared/src/index.ts"],
-      "@networth/shared/*": ["packages/shared/src/*"]
-    }
+    "incremental": true
   }
 }

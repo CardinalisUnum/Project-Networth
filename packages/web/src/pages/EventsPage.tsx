@@ -1,17 +1,12 @@
-import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 
-const DesignEvents = (window as unknown as Record<string, unknown>)['WebEvents'] as
-  | React.ComponentType<{ openPregame: (id: string) => void }>
-  | undefined;
-
 export function EventsPage() {
-  const { isLoading, isError } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['events'],
     queryFn: async () => {
-      const { data } = await api.get('/events');
-      return data as unknown[];
+      const { data } = await api.get<unknown[]>('/events');
+      return data;
     },
   });
 
@@ -31,15 +26,10 @@ export function EventsPage() {
     );
   }
 
-  if (!DesignEvents) {
-    return (
-      <div style={{ padding: 24 }}>
-        <h1>Events</h1>
-        <p>Design component not loaded. Ensure the design scripts are included.</p>
-      </div>
-    );
-  }
-
-  const noop = () => undefined;
-  return <DesignEvents openPregame={noop} />;
+  return (
+    <div style={{ padding: 24 }}>
+      <h1>Events</h1>
+      <p>{(data ?? []).length} events</p>
+    </div>
+  );
 }

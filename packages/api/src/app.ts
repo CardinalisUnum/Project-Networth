@@ -4,9 +4,12 @@ import helmet from "@fastify/helmet";
 import jwt from "@fastify/jwt";
 import rateLimit from "@fastify/rate-limit";
 import fastify from "fastify";
-import { z } from "zod";
+import { ZodError } from "zod";
 import { env } from "./lib/env.js";
 import { AppError } from "./lib/errors.js";
+import { registerAuthPlugin } from "./plugins/auth.js";
+import { registerAuthRoutes } from "./routes/auth.js";
+import { registerContactRoutes } from "./routes/contacts.js";
 
 export function createApp() {
   const app = fastify({ logger: true });
@@ -47,15 +50,15 @@ export function createApp() {
     timeWindow: "1 minute",
   });
 
-  if (env.JWT_PRIVATE_KEY && env.JWT_PUBLIC_KEY) {
-    app.register(jwt, {
-      secret: {
-        private: env.JWT_PRIVATE_KEY,
-        public: env.JWT_PUBLIC_KEY,
-      },
-      sign: { algorithm: "RS256" },
-    });
-  }
+  app.register(jwt, {
+    secret: {
+      private: env.JWT_PRIVATE_KEY,
+      public: env.JWT_PUBLIC_KEY,
+    },
+    sign: { algorithm: "RS256" },
+  });
+
+  registerAuthPlugin(app);
 
   app.setErrorHandler((error, request, reply) => {
     if (error instanceof AppError) {
@@ -67,15 +70,21 @@ export function createApp() {
       });
     }
 
-    if (typeof error === "object" && error !== null && "code" in error) {
-      const prismaError = error as { code?: string };
-      if (prismaError.code === "P2002") {
-        return reply.status(409).send({
-          success: false,
-          code: "CONFLICT",
-          message: "Already exists",
-        });
-      }
+    if (error instanceof ZodError) {
+      return reply.status(422).send({
+        success: false,
+        code: "VALIDATION_ERROR",
+        message: "Invalid request",
+        ...(env.NODE_ENV !== "production" ? { details: error.issues } : {}),
+      });
+    }
+
+    if (error.code === "P2002") {
+      return reply.status(409).send({
+        success: false,
+        code: "CONFLICT",
+        message: "Already exists",
+      });
     }
 
     request.log.error(error);
@@ -86,10 +95,10 @@ export function createApp() {
     });
   });
 
-  app.get("/healthz", async () => ({ success: true, data: { ok: true } }));
-  app.get("/readyz", async () => ({ success: true, data: { ready: true } }));
+  app.get("/healthz", () => ({ success: true, data: { ok: true } }));
+  app.get("/readyz", () => ({ success: true, data: { ready: true } }));
 
-  app.get("/api/v1", async () => ({
+  app.get("/api/v1", () => ({
     success: true,
     data: {
       name: "NetWorth API",
@@ -97,22 +106,8 @@ export function createApp() {
     },
   }));
 
-  app.post("/api/v1/auth/login", async () => {
-    throw new AppError(501, "NOT_IMPLEMENTED", "Auth flow is scaffolded but not wired to persistence yet");
-  });
-
-  app.post("/api/v1/auth/register", async () => {
-    throw new AppError(501, "NOT_IMPLEMENTED", "Registration flow is scaffolded but not wired to persistence yet");
-  });
-
-  app.post("/api/v1/contacts", async (request, reply) => {
-    const body = z.object({ name: z.string().min(1) }).parse(request.body);
-    return reply.status(501).send({
-      success: false,
-      code: "NOT_IMPLEMENTED",
-      message: `Contact creation scaffolded for ${body.name}`,
-    });
-  });
+  app.register(registerAuthRoutes);
+  app.register(registerContactRoutes);
 
   return app;
 }

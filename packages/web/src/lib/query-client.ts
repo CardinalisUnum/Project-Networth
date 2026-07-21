@@ -1,17 +1,13 @@
 import { QueryClient } from '@tanstack/react-query';
+import axios from 'axios';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
     queries: {
       staleTime: 1000 * 60 * 5,
       retry: (failureCount, error) => {
-        if (
-          typeof error === 'object' &&
-          error !== null &&
-          'response' in error &&
-          typeof (error as { response?: { status?: number } }).response?.status === 'number'
-        ) {
-          const status = (error as { response: { status: number } }).response.status;
+        if (axios.isAxiosError(error) && error.response) {
+          const status = error.response.status;
           if (status === 401 || status === 403 || status === 404) return false;
         }
         return failureCount < 2;

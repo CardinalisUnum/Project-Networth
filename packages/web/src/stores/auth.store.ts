@@ -7,47 +7,61 @@ export interface AuthUser {
   email: string;
 }
 
+interface AuthResponse {
+  accessToken: string;
+  user: AuthUser;
+}
+
+interface ApiEnvelope<T> {
+  success: true;
+  data: T;
+}
+
 interface AuthStore {
   user: AuthUser | null;
+  accessToken: string | null;
   isAuthenticated: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (name: string, email: string, password: string) => Promise<void>;
-  logout: () => void;
-  checkAuth: () => void;
-}
-
-interface AuthResponse {
-  accessToken: string;
-  refreshToken: string;
-  user: AuthUser;
+  logout: () => Promise<void>;
+  /** Silently restores a session on app boot using the httpOnly refresh cookie. */
+  hydrate: () => Promise<void>;
+  setAccessToken: (token: string) => void;
 }
 
 export const useAuthStore = create<AuthStore>((set) => ({
   user: null,
-  isAuthenticated: !!localStorage.getItem('accessToken'),
+  accessToken: null,
+  isAuthenticated: false,
 
   login: async (email, password) => {
-    const { data } = await api.post<AuthResponse>('/auth/login', { email, password });
-    localStorage.setItem('accessToken', data.accessToken);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    set({ user: data.user, isAuthenticated: true });
+    const { data } = await api.post<ApiEnvelope<AuthResponse>>('/auth/login', { email, password });
+    set({ user: data.data.user, accessToken: data.data.accessToken, isAuthenticated: true });
   },
 
   register: async (name, email, password) => {
-    const { data } = await api.post<AuthResponse>('/auth/register', { name, email, password });
-    localStorage.setItem('accessToken', data.accessToken);
-    localStorage.setItem('refreshToken', data.refreshToken);
-    set({ user: data.user, isAuthenticated: true });
+    const { data } = await api.post<ApiEnvelope<AuthResponse>>('/auth/register', { name, email, password });
+    set({ user: data.data.user, accessToken: data.data.accessToken, isAuthenticated: true });
   },
 
-  logout: () => {
-    localStorage.removeItem('accessToken');
-    localStorage.removeItem('refreshToken');
-    set({ user: null, isAuthenticated: false });
+  logout: async () => {
+    try {
+      await api.post('/auth/logout');
+    } finally {
+      set({ user: null, accessToken: null, isAuthenticated: false });
+    }
   },
 
-  checkAuth: () => {
-    const token = localStorage.getItem('accessToken');
-    set({ isAuthenticated: !!token });
+  hydrate: async () => {
+    try {
+      const { data } = await api.post<ApiEnvelope<{ accessToken: string }>>('/auth/refresh');
+      set({ accessToken: data.data.accessToken, isAuthenticated: true });
+    } catch {
+      set({ user: null, accessToken: null, isAuthenticated: false });
+    }
+  },
+
+  setAccessToken: (token) => {
+    set({ accessToken: token });
   },
 }));

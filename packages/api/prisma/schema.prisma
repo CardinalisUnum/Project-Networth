@@ -21,8 +21,50 @@ model User {
   events        Event[]
   refreshTokens RefreshToken[]
   activityFeed  ActivityItem[]
+  memberships   Membership[]
 
   @@index([email])
+}
+
+model Organization {
+  id                   String   @id @default(cuid())
+  name                 String
+  slug                 String   @unique
+  planTier             PlanTier @default(FREE)
+  stripeCustomerId     String?  @unique
+  stripeSubscriptionId String?
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  memberships  Membership[]
+  contacts     Contact[]
+  events       Event[]
+  activityFeed ActivityItem[]
+}
+
+enum PlanTier {
+  FREE
+  PRO
+  TEAM
+}
+
+model Membership {
+  id             String   @id @default(cuid())
+  userId         String
+  organizationId String
+  role           OrgRole  @default(OWNER)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  createdAt      DateTime @default(now())
+
+  @@unique([userId, organizationId])
+  @@index([organizationId])
+}
+
+enum OrgRole {
+  OWNER
+  ADMIN
+  MEMBER
 }
 
 model RefreshToken {
@@ -44,6 +86,8 @@ model Contact {
   id                   String          @id @default(cuid())
   userId               String
   user                 User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId       String
+  organization         Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   name                 String
   email                String?
   phone                String?
@@ -73,9 +117,9 @@ model Contact {
   introsSent           Intro[]         @relation("IntroSender")
   introsReceived       Intro[]         @relation("IntroTarget")
 
-  @@index([userId])
-  @@index([userId, priority])
-  @@index([userId, warmthScore])
+  @@index([organizationId])
+  @@index([organizationId, priority])
+  @@index([organizationId, warmthScore])
 }
 
 enum Priority {
@@ -107,9 +151,11 @@ enum ContactSource {
 }
 
 model Event {
-  id          String        @id @default(cuid())
-  userId      String
-  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  id             String        @id @default(cuid())
+  userId         String
+  user           User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization  @relation(fields: [organizationId], references: [id], onDelete: Cascade)
   title       String
   description String?
   category    EventCategory @default(NETWORKING)
@@ -122,8 +168,8 @@ model Event {
   createdAt   DateTime      @default(now())
   updatedAt   DateTime      @updatedAt
 
-  @@index([userId])
-  @@index([userId, date])
+  @@index([organizationId])
+  @@index([organizationId, date])
 }
 
 enum EventCategory {
@@ -175,16 +221,18 @@ enum IntroStatus {
 }
 
 model ActivityItem {
-  id         String       @id @default(cuid())
-  userId     String
-  user       User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  contactId  String?
-  contact    Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
-  type       ActivityType
-  data       Json
-  createdAt  DateTime     @default(now())
+  id             String       @id @default(cuid())
+  userId         String
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organizationId String
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  contactId      String?
+  contact        Contact?     @relation(fields: [contactId], references: [id], onDelete: SetNull)
+  type           ActivityType
+  data           Json
+  createdAt      DateTime     @default(now())
 
-  @@index([userId, createdAt])
+  @@index([organizationId, createdAt])
 }
 
 enum ActivityType {

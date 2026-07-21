@@ -7,7 +7,9 @@
     "dev": "corepack pnpm exec tsx watch src/server.ts",
     "build": "corepack pnpm exec tsc -p tsconfig.json",
     "typecheck": "corepack pnpm exec tsc -p tsconfig.json --noEmit",
-    "lint": "echo 'api lint not configured yet'"
+    "lint": "corepack pnpm exec eslint --config ../../eslint.config.mjs src",
+    "test": "corepack pnpm exec vitest run",
+    "test:ci": "corepack pnpm exec vitest run"
   },
   "dependencies": {
     "@fastify/cookie": "^11.0.2",
@@ -32,6 +34,8 @@
     "prisma": "^5.19.1",
     "tsx": "^4.19.1",
     "typescript": "^5.5.4",
-    "@types/node": "^22.7.4"
+    "@types/node": "^22.7.4",
+    "@types/bcrypt": "^5.0.2",
+    "vitest": "^2.1.2"
   }
 }

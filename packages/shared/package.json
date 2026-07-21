@@ -12,7 +12,7 @@
   "scripts": {
     "build": "corepack pnpm exec tsc -p tsconfig.json",
     "typecheck": "corepack pnpm exec tsc -p tsconfig.json --noEmit",
-    "lint": "echo 'shared package lint not configured yet'"
+    "lint": "corepack pnpm exec eslint --config ../../eslint.config.mjs src"
   },
   "dependencies": {
     "zod": "^3.24.1"

@@ -1,0 +1,376 @@
+/* ============================================================
+   NetWorth — UI Enhancements: animations + schedule/snooze styles
+   Loaded after nw-web.css so everything can override freely.
+   ============================================================ */
+
+/* ---- timeline node fix: nodes were offset 24px right of the track line ---- */
+.nw-tl > div > .nw-tlnode {
+  left: -24px !important;
+}
+
+/* ---- search focus ring ---- */
+.nw-topsearch.focused {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent) !important;
+}
+.nw-topsearch .nw-search-clear {
+  width: 20px; height: 20px; border-radius: 50%; background: var(--line);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex: 0 0 auto;
+  transition: background .12s, transform .1s;
+}
+.nw-topsearch .nw-search-clear:hover { background: var(--ink-3); transform: scale(1.1); }
+
+/* ---- search results header ---- */
+.nw-search-header {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 16px;
+  padding: 10px 14px; border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--accent) 18%, transparent);
+  animation: nwSlideDown .2s ease both;
+}
+.nw-search-header span { font-size: 13px; font-weight: 650; color: var(--accent); }
+.nw-search-header .nw-search-count { color: var(--ink-2); }
+.nw-search-clear-btn {
+  margin-left: auto; font-size: 12px; font-weight: 700; color: var(--ink-3);
+  cursor: pointer; padding: 4px 10px; border-radius: 8px;
+  transition: background .12s;
+}
+.nw-search-clear-btn:hover { background: var(--surface-2); color: var(--ink); }
+
+/* ---- empty search state ---- */
+.nw-empty-search {
+  text-align: center; padding: 60px 20px;
+  animation: nwFade .3s ease both;
+}
+.nw-empty-search .icon { font-size: 36px; margin-bottom: 12px; }
+.nw-empty-search .title { font-size: 17px; font-weight: 700; margin-bottom: 6px; color: var(--ink); }
+.nw-empty-search .sub { font-size: 13.5px; color: var(--ink-3); }
+
+/* ---- global page entrance ---- */
+.nw-wrap {
+  animation: nwPageIn .38s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes nwPageIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- stat cards stagger ---- */
+.nw-g4 > :nth-child(1) { animation: nwCardIn .42s cubic-bezier(.4,0,.2,1) 0ms   both; }
+.nw-g4 > :nth-child(2) { animation: nwCardIn .42s cubic-bezier(.4,0,.2,1) 60ms  both; }
+.nw-g4 > :nth-child(3) { animation: nwCardIn .42s cubic-bezier(.4,0,.2,1) 120ms both; }
+.nw-g4 > :nth-child(4) { animation: nwCardIn .42s cubic-bezier(.4,0,.2,1) 180ms both; }
+@keyframes nwCardIn {
+  from { opacity: 0; transform: translateY(18px) scale(.98); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- stat value pop ---- */
+.nw-stat .v {
+  animation: nwStatPop .55s cubic-bezier(.34,1.3,.5,1) both;
+  display: inline-block;
+}
+.nw-g4 > :nth-child(1) .v { animation-delay: 80ms;  }
+.nw-g4 > :nth-child(2) .v { animation-delay: 140ms; }
+.nw-g4 > :nth-child(3) .v { animation-delay: 200ms; }
+.nw-g4 > :nth-child(4) .v { animation-delay: 260ms; }
+@keyframes nwStatPop {
+  from { opacity: 0; transform: translateY(8px) scale(.85); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- dashboard columns stagger ---- */
+.nw-dashgrid > :nth-child(1) { animation: nwCardIn .44s cubic-bezier(.4,0,.2,1) 200ms both; }
+.nw-dashgrid > :nth-child(2) { animation: nwCardIn .44s cubic-bezier(.4,0,.2,1) 300ms both; }
+
+/* ---- plan cards stagger ---- */
+.nw-dashgrid .nw-g2 > :nth-child(1) { animation: nwCardIn .38s ease 260ms both; }
+.nw-dashgrid .nw-g2 > :nth-child(2) { animation: nwCardIn .38s ease 320ms both; }
+.nw-dashgrid .nw-g2 > :nth-child(3) { animation: nwCardIn .38s ease 380ms both; }
+.nw-dashgrid .nw-g2 > :nth-child(4) { animation: nwCardIn .38s ease 440ms both; }
+
+/* ---- network rows stagger ---- */
+.nw-crow:nth-child(1)  { animation: nwRowIn .3s ease 20ms  both; }
+.nw-crow:nth-child(2)  { animation: nwRowIn .3s ease 50ms  both; }
+.nw-crow:nth-child(3)  { animation: nwRowIn .3s ease 80ms  both; }
+.nw-crow:nth-child(4)  { animation: nwRowIn .3s ease 110ms both; }
+.nw-crow:nth-child(5)  { animation: nwRowIn .3s ease 140ms both; }
+.nw-crow:nth-child(6)  { animation: nwRowIn .3s ease 170ms both; }
+.nw-crow:nth-child(7)  { animation: nwRowIn .3s ease 200ms both; }
+.nw-crow:nth-child(8)  { animation: nwRowIn .3s ease 230ms both; }
+.nw-crow:nth-child(9)  { animation: nwRowIn .3s ease 260ms both; }
+.nw-crow:nth-child(10) { animation: nwRowIn .3s ease 290ms both; }
+@keyframes nwRowIn {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- event cards stagger ---- */
+.nw-pcard + .nw-pcard { animation: nwCardIn .36s ease 80ms both; }
+
+/* ---- cooling-off list ---- */
+.nw-cool-item { animation: nwRowIn .32s ease both; }
+.nw-cool-item:nth-child(1) { animation-delay: 320ms; }
+.nw-cool-item:nth-child(2) { animation-delay: 380ms; }
+.nw-cool-item:nth-child(3) { animation-delay: 440ms; }
+.nw-cool-item:nth-child(4) { animation-delay: 500ms; }
+
+/* ---- enhanced hover lift ---- */
+.nw-hov {
+  transition: transform .18s cubic-bezier(.4,0,.2,1), box-shadow .18s cubic-bezier(.4,0,.2,1) !important;
+}
+.nw-hov:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: 0 10px 30px rgba(40,32,20,.12) !important;
+}
+.nw-hov:active {
+  transform: translateY(0px) scale(.99) !important;
+  transition-duration: .06s !important;
+}
+
+/* ---- press feedback ---- */
+.nw-press {
+  transition: transform .1s cubic-bezier(.4,0,.2,1) !important;
+}
+.nw-press:active {
+  transform: scale(.975) !important;
+}
+
+/* ---- button enhanced ---- */
+.nw-btn {
+  transition: transform .12s, filter .14s, box-shadow .14s !important;
+  position: relative;
+  overflow: hidden;
+}
+.nw-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(255,255,255,.22);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.nw-btn:hover { filter: brightness(1.06); }
+.nw-btn:active::after { opacity: 1; }
+.nw-btn:active { transform: translateY(1px) scale(.985) !important; }
+
+/* ---- sidebar active indicator ---- */
+.nw-sidei {
+  position: relative;
+  transition: background .15s, color .15s, transform .12s !important;
+}
+.nw-sidei:hover { transform: translateX(2px); }
+.nw-sidei.act::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 50%;
+  transform: translateY(-50%);
+  width: 3px; height: 16px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: nwSideIndicator .22s cubic-bezier(.34,1.4,.5,1) both;
+}
+@keyframes nwSideIndicator {
+  from { height: 0; opacity: 0; }
+  to   { height: 16px; opacity: 1; }
+}
+
+/* ---- topbar search focus ---- */
+.nw-topsearch:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+  transition: border-color .18s, box-shadow .18s;
+}
+
+/* ---- warmth bar animated fill ---- */
+.nw-track > i {
+  transition: width .9s cubic-bezier(.4,0,.2,1) .15s !important;
+}
+
+/* ---- drawer scrim ---- */
+.nw-drawer-scrim {
+  animation: nwScrimIn .22s ease both !important;
+}
+@keyframes nwScrimIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ---- modal entrance ---- */
+.nw-modal {
+  animation: nwModalIn .28s cubic-bezier(.34,1.3,.5,1) both !important;
+}
+@keyframes nwModalIn {
+  from { opacity: 0; transform: scale(.92) translateY(12px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- page head title ---- */
+.nw-ptitle {
+  animation: nwHeadIn .4s cubic-bezier(.4,0,.2,1) both;
+}
+.nw-peyebrow {
+  animation: nwHeadIn .35s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes nwHeadIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---- icon button hover ---- */
+.nw-iconbtn-web {
+  transition: background .14s, transform .12s !important;
+}
+.nw-iconbtn-web:hover {
+  background: var(--surface-2);
+  transform: scale(1.08);
+}
+
+/* ---- toast enhanced ---- */
+.nw-toast {
+  animation: nwToastIn .3s cubic-bezier(.34,1.5,.5,1) both !important;
+}
+@keyframes nwToastIn {
+  from { opacity: 0; transform: translate(-50%, 20px) scale(.92); }
+  to   { opacity: 1; transform: translate(-50%, 0) scale(1); }
+}
+.nw-toast-exit {
+  animation: nwToastOut .22s ease forwards;
+}
+@keyframes nwToastOut {
+  to { opacity: 0; transform: translate(-50%, 10px) scale(.96); }
+}
+
+/* ============================================================
+   Schedule Panel
+   ============================================================ */
+.nw-schedule-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  margin-top: 12px;
+  animation: nwSlideDown .24s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes nwSlideDown {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+.nw-sched-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.nw-sched-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color .14s, background .14s, color .14s, transform .1s;
+}
+.nw-sched-chip span {
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.nw-sched-chip:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface));
+  transform: translateY(-1px);
+}
+.nw-sched-chip.on {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 10%, var(--surface));
+  color: var(--accent);
+}
+.nw-sched-chip.on span { color: var(--accent); opacity: .7; }
+.nw-sched-chip:active { transform: scale(.97); }
+
+.nw-sched-input {
+  width: 100%;
+  height: 42px;
+  border-radius: 10px;
+  border: 1.5px solid var(--line);
+  background: var(--surface);
+  padding: 0 12px;
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: var(--ink);
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color .15s, box-shadow .15s;
+}
+.nw-sched-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 14%, transparent);
+}
+
+/* ============================================================
+   Snooze Sheet
+   ============================================================ */
+.nw-snooze-sheet {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  margin-top: 12px;
+  animation: nwSlideDown .24s cubic-bezier(.4,0,.2,1) both;
+}
+
+.nw-snooze-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 10px;
+  border-radius: 11px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  transition: background .12s, transform .12s;
+  margin-bottom: 4px;
+}
+.nw-snooze-opt:hover {
+  background: var(--surface-2);
+}
+.nw-snooze-opt .nw-chip {
+  flex: 0 0 auto;
+}
+.nw-snooze-opt > span {
+  flex: 1;
+}
+.nw-snooze-sub {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-3);
+  margin-top: 1px;
+}
+
+/* ---- reminder confirmed badge ---- */
+.nw-reminder-badge {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 14px;
+  border-radius: 11px;
+  background: color-mix(in srgb, var(--c-mint-bg) 10%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--c-mint-bg) 25%, transparent);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--c-mint-bg);
+  margin-top: 12px;
+  animation: nwSlideDown .28s cubic-bezier(.34,1.3,.5,1) both;
+}
